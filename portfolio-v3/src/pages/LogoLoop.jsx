@@ -27,6 +27,7 @@ const LogoTicker = () => {
       duration: 25,
       ease: "linear",
     });
+    return () => tl.current?.kill();
   }, []);
 
   const handleMouseEnter = () => tl.current.pause();

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { FiLayout, FiDatabase, FiCpu, FiShare2 } from "react-icons/fi";
 import { MdConnectWithoutContact } from "react-icons/md";
 import { BsArrowRight } from "react-icons/bs";
@@ -17,6 +17,7 @@ const Services = () => {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 75%",
+          once: true,
         },
       });
 
@@ -47,6 +48,7 @@ const Services = () => {
         scrollTrigger: {
           trigger: ".services-table",
           start: "top 80%",
+          once: true,
         },
       });
 
@@ -60,6 +62,7 @@ const Services = () => {
         scrollTrigger: {
           trigger: ".services-table",
           start: "top 78%",
+          once: true,
         },
       });
 
@@ -72,6 +75,7 @@ const Services = () => {
         scrollTrigger: {
           trigger: ".services-footer",
           start: "top 92%",
+          once: true,
         },
       });
     }, sectionRef);
@@ -118,12 +122,12 @@ const Services = () => {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between w-full max-w-7xl mx-auto gap-6 lg:gap-20">
         {/* Left side Header */}
         <div className="services-header-left flex-1">
-          <h1 className="uppercase text-gray-500 font-bold tracking-widest text-xs mb-4">
+          <p className="uppercase text-gray-500 font-bold tracking-widest text-xs mb-4">
             My Services
-          </h1>
-          <p className="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-none text-gray-900">
-            CORE <span className="block">CAPABILITIES</span>
           </p>
+          <h2 className="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight leading-none text-gray-900">
+            CORE <span className="block">CAPABILITIES</span>
+          </h2>
         </div>
         <div className="services-header-right flex-1 lg:max-w-md pb-2 lg:pb-4">
           <p className="text-sm lg:text-xs xl:text-lg font-medium text-gray-600 leading-relaxed">
@@ -182,11 +186,14 @@ const Services = () => {
 
       <div className="services-footer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 w-full lg:w-[80%] uppercase text-xs text-gray-400 font-semibold tracking-widest">
         <p>4 Services Available</p>
-        <div className="flex space-x-3 sm:space-x-4 items-center text-gray-900">
+        <a
+          href="#contact"
+          className="flex space-x-3 sm:space-x-4 items-center text-gray-900 hover:opacity-75 transition-opacity"
+        >
           <MdConnectWithoutContact className="size-7 sm:size-8 animate-bounce" />
           <BsArrowRight />
           <span>OPEN FOR WORK</span>
-        </div>
+        </a>
       </div>
     </div>
   );

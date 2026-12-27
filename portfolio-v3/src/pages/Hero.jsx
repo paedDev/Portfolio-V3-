@@ -1,8 +1,8 @@
-import React, { useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { FiArrowRight } from "react-icons/fi";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,13 +93,13 @@ const Hero = () => {
       </p>
 
       <a
-        href="#projects"
+        href="#works"
         className="group flex w-max items-center space-x-2 border border-gray-900 px-7 py-3 transition-colors hover:bg-gray-900 hover:text-white cursor-pointer"
       >
         <span className="block font-semibold tracking-widest lg:text-lg text-sm">
           EXPLORE WORK
         </span>
-        <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+        <FiArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
       </a>
 
       {/* Socials */}
@@ -125,15 +125,6 @@ const Hero = () => {
             className="flex items-center justify-center px-4 py-3 text-gray-800 transition-all duration-300 hover:scale-110 hover:text-blue-600"
           >
             <FaLinkedin className="lg:size-6 size-4" />
-          </a>
-          <a
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Twitter"
-            className="flex items-center justify-center px-4 py-3 text-gray-800 transition-all duration-300 hover:scale-110 hover:text-blue-400"
-          >
-            <FaTwitter className="lg:size-6 size-4" />
           </a>
         </div>
       </div>

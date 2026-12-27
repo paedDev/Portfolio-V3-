@@ -1,5 +1,4 @@
-import React from "react";
-import { Code, FileText, Send } from "lucide-react";
+import { FiCode, FiFileText, FiSend } from "react-icons/fi";
 
 const Navbar = () => {
   return (
@@ -14,7 +13,7 @@ const Navbar = () => {
           aria-label="Projects"
           className="flex items-center space-x-2 px-4 sm:px-6 py-2 text-xs text-gray-500 transition-colors hover:bg-black rounded-full hover:text-white duration-300"
         >
-          <Code size={14} />
+          <FiCode size={14} />
           <span className="hidden sm:block uppercase font-bold tracking-wider">
             Projects
           </span>
@@ -27,7 +26,7 @@ const Navbar = () => {
           aria-label="Resume"
           className="flex items-center space-x-2 px-4 sm:px-6 py-2 text-xs text-gray-500 transition-colors hover:bg-black rounded-full hover:text-white duration-300"
         >
-          <FileText size={14} />
+          <FiFileText size={14} />
           <span className="hidden sm:block uppercase font-bold tracking-wider">
             Resume
           </span>
@@ -42,7 +41,7 @@ const Navbar = () => {
           <div className="absolute top-0 left-0 w-full h-full bg-black -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out z-0" />
 
           <div className="relative z-10 flex items-center space-x-2 pointer-events-none">
-            <Send size={14} />
+            <FiSend size={14} />
             <span className="hidden sm:block uppercase font-bold tracking-wider">
               Contact
             </span>

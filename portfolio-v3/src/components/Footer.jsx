@@ -1,4 +1,3 @@
-import React from "react";
 import { TiArrowUp } from "react-icons/ti";
 const Footer = () => {
   const scrollToTop = () => {

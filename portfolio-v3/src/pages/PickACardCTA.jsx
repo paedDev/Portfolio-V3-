@@ -1,5 +1,4 @@
-import React from "react";
-import { Mail, FileText } from "lucide-react";
+import { FiMail, FiFileText } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const PickACardCTA = () => {
@@ -7,7 +6,7 @@ const PickACardCTA = () => {
     {
       id: 1,
       title: "Email Me",
-      icon: <Mail size={48} strokeWidth={1.5} />,
+      icon: <FiMail size={48} />,
       bgColor: "bg-gradient-to-br from-[#d4ff46] to-[#88ce02]",
       textColor: "text-gray-900",
       rotate: "-rotate-12",
@@ -41,20 +40,22 @@ const PickACardCTA = () => {
     {
       id: 4,
       title: "Resume",
-      icon: <FileText size={48} strokeWidth={1.5} />,
+      icon: <FiFileText size={48} />,
       bgColor: "bg-gradient-to-br from-[#14213d] to-[#000000]",
       textColor: "text-white",
       rotate: "rotate-12",
       translate: "translate-x-[120px] lg:translate-x-[180px] translate-y-8",
       zIndex: "z-40",
-      // Must match the filename inside your project's public/ folder
-      href: "/resume.pdf",
+      href: "/Resume_Paed.pdf",
       download: "Resume_Paed.pdf",
     },
   ];
 
   return (
-    <section className="relative w-full py-32 bg-[#0a0a0a] overflow-hidden flex flex-col items-center justify-center border-t border-gray-900">
+    <section
+      id="contact"
+      className="relative w-full py-32 bg-[#0a0a0a] overflow-hidden flex flex-col items-center justify-center border-t border-gray-900"
+    >
       {/* Header Text */}
       <div className="text-center z-50 mb-16 px-4">
         <h2 className="text-5xl md:text-7xl font-display font-bold text-white mb-4 tracking-tight">

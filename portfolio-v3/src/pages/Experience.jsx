@@ -1,36 +1,36 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const experienceData = [
   {
-    title: "Solo Full-Stack Developer",
-    company: "Freelance",
+    title: "Freelance Web Developer & System Integrator",
+    company: "Self-Employed",
     duration: "2024 - Present",
     description:
-      "Architecting complex web applications using the MERN stack and Tailwind CSS v4. Delivering premium, fully responsive digital experiences with advanced GSAP animations and scalable ES module-based architecture.",
+      "Designing and deploying full-stack MERN/PERN web apps (POS, Hospital Management, e-commerce, real-time polling) with PostgreSQL, MongoDB, and Drizzle ORM, plus an ESP32/Blynk IoT Wind Turbine Monitoring System.",
   },
   {
-    title: "International Intern",
-    company: "CHED SIAP Program - Taiwan",
-    duration: "Feb 2026 - Present",
+    title: "Production Operator (OJT / Internship)",
+    company: "Actron Technology Corp. — Taipei, Taiwan",
+    duration: "Mar 2026 - Nov 2026",
     description:
-      "Participating in a six-month international immersion program to gain professional competence in the technology sector. Navigating cross-cultural work environments and developing independent project execution skills.",
+      "Operated automotive electronic assembly equipment specializing in precision soldering, conducted Visual Measurement (VM) quality inspections, executed routine machine maintenance, and trained incoming personnel.",
   },
   {
-    title: "Network Operations Intern",
-    company: "Commverge Solutions",
-    duration: "2025 - 2026",
+    title: "Technical Support / Network Ops Intern",
+    company: "Commverge Solutions — Makati, PH",
+    duration: "Sep 2025 - Dec 2025",
     description:
-      "Monitored network performance and managed DSL provisioning servers using DSLUtil. Supported eSIM AAA authentication, handled administrative requests via Zoho, and executed technical tasks through Xshell while assisting senior engineers with troubleshooting.",
+      "Resolved software, hardware, and network incidents via Zoho ticketing. Managed DSL provisioning (DSLUtil), supported eSIM AAA authentication, executed diagnostics in Xshell, and collaborated with engineering teams.",
   },
   {
-    title: "Computer Engineering Student",
-    company: "University",
-    duration: "2020 - Present",
+    title: "B.S. in Computer Engineering",
+    company: "University of the Cordilleras",
+    duration: "Graduated 2026",
     description:
-      "Building foundational knowledge in hardware, software architecture, and systems engineering. Developed multiple capstone projects including an IoT monitoring system.",
+      "Built foundational engineering skills across hardware, software architecture, and networking (Cisco NetAcad 1–3, Cybersecurity Essentials). Engineered an IoT telemetry monitoring system capstone.",
   },
 ];
 
@@ -51,22 +51,22 @@ const Experience = () => {
       const getScrollAmount = () =>
         -(container.scrollWidth - window.innerWidth);
 
-      // Initial states
-      cardsRef.current.forEach((card) => {
-        gsap.set(card, { opacity: 0, y: 40 });
+      // Initial states (keep first card visible so section never looks blank)
+      cardsRef.current.forEach((card, i) => {
+        gsap.set(card, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 40 });
       });
-      linesRef.current.forEach((line) => {
-        gsap.set(line, { scaleX: 0, transformOrigin: "left center" });
+      linesRef.current.forEach((line, i) => {
+        gsap.set(line, { scaleX: i === 0 ? 1 : 0, transformOrigin: "left center" });
       });
-      dotsRef.current.forEach((dot) => {
+      dotsRef.current.forEach((dot, i) => {
         gsap.set(dot, {
-          scale: 0,
-          opacity: 0,
+          scale: i === 0 ? 1 : 0,
+          opacity: i === 0 ? 1 : 0,
           transformOrigin: "center center",
         });
       });
-      descRefs.current.forEach((desc) => {
-        gsap.set(desc, { opacity: 0, y: 10 });
+      descRefs.current.forEach((desc, i) => {
+        gsap.set(desc, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 10 });
       });
       gsap.set(progressBarRef.current, {
         scaleX: 0,
@@ -101,8 +101,9 @@ const Experience = () => {
           onUpdate: (self) => {
             gsap.set(progressBarRef.current, { scaleX: self.progress });
 
-            // Per-card animations
+            // Per-card animations (index 0 stays visible from entry)
             cardsRef.current.forEach((card, i) => {
+              if (i === 0) return;
               const total = cardsRef.current.length;
               const start = (i / (total + 1)) * 0.7;
               const fadeEnd = start + 0.18;
