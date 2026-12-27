@@ -14,7 +14,7 @@ const SOCIAL_LINKS = [
     icon: FaGithub,
   },
   {
-    href: "https://www.linkedin.com/in/jan-noel-s-paed-paed-115358347/",
+    href: "https://www.linkedin.com/in/jan-noel-paed/",
     label: "LinkedIn",
     icon: FaLinkedin,
   },

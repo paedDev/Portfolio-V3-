@@ -161,7 +161,7 @@ const Hero = () => {
             <FaGithub className="size-5 lg:size-6" />
           </a>
           <a
-            href="https://www.linkedin.com/in/jan-noel-s-paed-paed-115358347/"
+            href="https://www.linkedin.com/in/jan-noel-paed/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

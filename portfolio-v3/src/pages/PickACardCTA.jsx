@@ -33,7 +33,7 @@ const CARDS = [
     rotate: "rotate-4",
     translate: "translate-x-[40px] lg:translate-x-[60px] translate-y-2",
     zIndex: "z-30",
-    href: "https://www.linkedin.com/in/jan-noel-s-paed-paed-115358347/",
+    href: "https://www.linkedin.com/in/jan-noel-paed/",
   },
   {
     id: 4,
