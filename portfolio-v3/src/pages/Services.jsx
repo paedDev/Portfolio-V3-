@@ -89,7 +89,7 @@ const Services = () => {
       title: "Frontend & UI/UX Engineering",
       description:
         "Crafting pixel-perfect, highly responsive user interfaces with an emphasis on modern aesthetics and fluid layout configurations.",
-      stack: ["React", "Tailwind CSS", "GSAP"],
+      stack: ["React", "Tailwind CSS", "GSAP", "Three.js"],
     },
     {
       icons: <FiDatabase size={36} />,
@@ -130,7 +130,7 @@ const Services = () => {
           </h2>
         </div>
         <div className="services-header-right flex-1 lg:max-w-md pb-2 lg:pb-4">
-          <p className="text-sm lg:text-xs xl:text-lg font-medium text-gray-600 leading-relaxed">
+          <p className="text-sm sm:text-base lg:text-lg font-medium text-gray-600 leading-relaxed">
             Expanding your digital footprint with specialized engineering, fluid
             interfaces, and scalable architectures designed for modern web
             demands.

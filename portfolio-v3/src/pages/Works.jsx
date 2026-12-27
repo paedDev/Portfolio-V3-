@@ -9,38 +9,38 @@ gsap.registerPlugin(ScrollTrigger);
 const PROJECTS = [
   {
     image: "/images/ProjectImages/MiniGroceryPOS.png",
-    title: "Mini Grocery POS",
+    title: "Mini Grocery POS (SariPOS)",
     description:
-      "A full-stack Point of Sale web application built on the PERN stack with inventory tracking, fast checkout workflows, sales reporting, and responsive cashier controls.",
-    skills: ["PostgreSQL", "Express", "React", "Node.js", "Tailwind CSS"],
-    liveUrl: "https://mini-grocery-pos-two.vercel.app",
+      "Offline-capable Philippine mini grocery Point of Sale web app with barcode/camera/USB scanning, GCash & bills handling, utang credit tracking, inventory control, and daily profit summaries.",
+    skills: ["React", "Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
+    liveUrl: "https://paed.vercel.app/",
     githubUrl: "https://github.com/paedDev/Mini-Grocery-Pos",
   },
   {
     image: "/images/ProjectImages/Motorent.png",
-    title: "MOTORENT",
+    title: "MotoRent",
     description:
-      "A full-stack motorcycle rental platform powered by MERN architecture, featuring a real-time availability engine, curated fleet browsing, and seamless ride booking.",
-    skills: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
-    liveUrl: null,
+      "Interactive 3D motorcycle and electric trike rental showroom featuring 3D vehicle inspection, real-time fleet availability, hub specs, and streamlined ride booking.",
+    skills: ["React", "Three.js", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
+    liveUrl: "https://motorent-six.vercel.app/",
     githubUrl: null,
   },
   {
     image: "/images/ProjectImages/AetherGymTracker.png",
     title: "Aether Gym Tracker",
     description:
-      "A full-stack workout and gym tracking web application built with the PERN stack for logging training sessions, tracking progressive overload, and monitoring fitness progress.",
-    skills: ["PostgreSQL", "Express", "React", "Node.js", "Tailwind CSS"],
-    liveUrl: null,
+      "Full-stack gym portal and member platform featuring 60-second rotating QR check-ins, live POS-synced Whey Bar menu with Cash/GCash pricing, membership tiers, and an AI concierge.",
+    skills: ["React", "Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
+    liveUrl: "https://aethergym.vercel.app/",
     githubUrl: "https://github.com/paedDev/AETHER-GYM",
   },
   {
     image: "/images/ProjectImages/MyztBloomPortfolio.png",
     title: "MyztBloom Portfolio",
     description:
-      "A responsive full-stack web portfolio built with the PERN stack, showcasing interactive project galleries, smooth UI transitions, and dynamic content management.",
-    skills: ["PostgreSQL", "Express", "React", "Node.js", "Tailwind CSS"],
-    liveUrl: null,
+      "Editorial visual art and illustration studio portfolio featuring a live commission slot tracker, filterable artwork archive, client dashboard, and Studio AI assistant.",
+    skills: ["React", "Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
+    liveUrl: "https://myztbloom-portfolio.vercel.app/",
     githubUrl: null,
   },
   {
@@ -71,6 +71,15 @@ const PROJECTS = [
     githubUrl: "https://github.com/paedDev/Hospital-Management-System",
   },
 ];
+
+const getDomainLabel = (url) => {
+  if (!url) return "preview.local";
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+};
 
 const Works = () => {
   const containerRef = useRef(null);
@@ -160,87 +169,135 @@ const Works = () => {
         </a>
       </div>
 
-      <div className="flex flex-col gap-12 lg:gap-16 mt-12 max-w-7xl mx-auto w-full">
-        {PROJECTS.map((project, index) => (
-          <div
-            id={`project-${index}`}
-            key={project.title}
-            className="project-card grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 mt-6 lg:mt-12 max-w-7xl mx-auto w-full"
-          >
-            <div
-              className={`project-image order-1 lg:col-span-3 ${
-                index % 2 === 0 ? "lg:order-1" : "lg:order-2"
-              } relative`}
-            >
-              <img
-                src={project.image}
-                alt={`${project.title} project preview`}
-                className="relative w-full h-[40vh] md:h-[60vh] lg:h-[80vh] object-cover object-center border border-gray-300 rounded-lg shadow-lg transition-transform duration-500 hover:scale-[1.02]"
-              />
-            </div>
+      <div className="flex flex-col gap-16 lg:gap-24 mt-12 max-w-7xl mx-auto w-full">
+        {PROJECTS.map((project, index) => {
+          const previewHref = project.liveUrl || project.githubUrl;
+          const domainLabel = getDomainLabel(previewHref);
+          const indexLabel = String(index + 1).padStart(2, "0");
 
-            <div
-              id={`project-description-${index}`}
-              className={`flex flex-col project-description justify-center order-2 lg:col-span-2 ${
-                index % 2 === 0 ? "lg:order-2" : "lg:order-1"
-              }`}
-            >
-              <h3 className="text-4xl md:text-5xl lg:text-7xl font-display font-bold text-gray-900 mb-4 tracking-tight">
-                {project.title}
-              </h3>
-              <p className="text-gray-600 mb-5 font-medium text-sm lg:text-base leading-relaxed">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1 border border-gray-300 rounded-md bg-white text-gray-600 uppercase text-[11px] font-bold tracking-wide"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-6">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-900 tracking-wider hover:text-gray-600 font-bold underline underline-offset-4 uppercase inline-flex items-center gap-1 w-fit transition-colors"
-                  >
-                    View Live
-                    <GoArrowUpRight size={18} />
-                  </a>
-                )}
-
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-700 tracking-wider hover:text-gray-900 font-bold underline underline-offset-4 uppercase inline-flex items-center gap-1.5 w-fit transition-colors"
-                  >
-                    <FaGithub size={16} />
-                    Source Code
-                  </a>
-                )}
-
-                {!project.liveUrl && !project.githubUrl && (
-                  <a
-                    href="#contact"
-                    className="text-gray-600 tracking-wider hover:text-gray-900 font-bold underline underline-offset-4 uppercase inline-flex items-center gap-1 w-fit transition-colors"
-                  >
-                    Demo on Request
-                    <GoArrowUpRight size={18} />
-                  </a>
+          const frameContent = (
+            <>
+              <div className="flex items-center gap-2 border-b border-gray-200 bg-gray-50 px-3.5 py-2.5">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
+                </div>
+                <span className="ml-2 truncate text-[11px] font-medium tracking-wide text-gray-500">
+                  {domainLabel}
+                </span>
+                {previewHref && (
+                  <GoArrowUpRight
+                    size={14}
+                    className="ml-auto shrink-0 text-gray-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gray-900"
+                  />
                 )}
               </div>
+              <div className="aspect-[16/10] w-full overflow-hidden bg-gray-100">
+                <img
+                  src={project.image}
+                  alt={`${project.title} project preview`}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </div>
+            </>
+          );
+
+          return (
+            <div
+              id={`project-${index}`}
+              key={project.title}
+              className="project-card grid grid-cols-1 lg:grid-cols-5 items-center gap-6 lg:gap-10 mt-6 lg:mt-12 max-w-7xl mx-auto w-full"
+            >
+              <div
+                className={`project-image order-1 lg:col-span-3 ${
+                  index % 2 === 0 ? "lg:order-1" : "lg:order-2"
+                } relative`}
+              >
+                {previewHref ? (
+                  <a
+                    href={previewHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.title}`}
+                    className="group block overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg transition-all duration-500 hover:border-gray-300 hover:shadow-xl"
+                  >
+                    {frameContent}
+                  </a>
+                ) : (
+                  <div className="group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
+                    {frameContent}
+                  </div>
+                )}
+              </div>
+
+              <div
+                id={`project-description-${index}`}
+                className={`flex flex-col project-description justify-center order-2 lg:col-span-2 ${
+                  index % 2 === 0 ? "lg:order-2" : "lg:order-1"
+                }`}
+              >
+                <span className="text-xs font-bold tracking-[0.25em] text-gray-400 mb-2">
+                  {indexLabel}
+                </span>
+                <h3 className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-gray-900 mb-4 tracking-tight leading-[1.05]">
+                  {project.title}
+                </h3>
+                <p className="text-gray-600 mb-5 font-medium text-sm lg:text-base leading-relaxed">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1 border border-gray-300 rounded-md bg-white text-gray-600 uppercase text-[11px] font-bold tracking-wide"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-6">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-900 tracking-wider hover:text-gray-600 font-bold underline underline-offset-4 uppercase inline-flex items-center gap-1 w-fit transition-colors"
+                    >
+                      View Live
+                      <GoArrowUpRight size={18} />
+                    </a>
+                  )}
+
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-700 tracking-wider hover:text-gray-900 font-bold underline underline-offset-4 uppercase inline-flex items-center gap-1.5 w-fit transition-colors"
+                    >
+                      <FaGithub size={16} />
+                      Source Code
+                    </a>
+                  )}
+
+                  {!project.liveUrl && !project.githubUrl && (
+                    <a
+                      href="#contact"
+                      className="text-gray-600 tracking-wider hover:text-gray-900 font-bold underline underline-offset-4 uppercase inline-flex items-center gap-1 w-fit transition-colors"
+                    >
+                      Demo on Request
+                      <GoArrowUpRight size={18} />
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

@@ -6,7 +6,15 @@ import GithubCalendar from "@/components/GithubCalendar";
 gsap.registerPlugin(ScrollTrigger);
 
 const STACK = {
-  frontend: ["React", "JavaScript", "Tailwind CSS", "HTML / CSS", "GSAP", "Vite"],
+  frontend: [
+    "React",
+    "JavaScript",
+    "Tailwind CSS",
+    "HTML / CSS",
+    "GSAP",
+    "Three.js",
+    "Vite",
+  ],
   backend: ["Node.js", "Express", "PostgreSQL", "MongoDB", "Drizzle ORM", "JWT"],
   tools: ["REST APIs", "Axios", "Postman", "Git", "GitHub", "VS Code", "ESP32 / IoT"],
 };

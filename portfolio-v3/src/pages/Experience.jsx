@@ -42,71 +42,81 @@ const Experience = () => {
   const dotsRef = useRef([]);
   const descRefs = useRef([]);
   const progressBarRef = useRef(null);
+  const mobileCardsRef = useRef([]);
 
   useEffect(() => {
-    let ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    // Desktop (>= 1024px): Pinned dark horizontal timeline + Works slide-over buffer
+    mm.add("(min-width: 1024px)", () => {
       const container = containerRef.current;
       const section = sectionRef.current;
+      if (!container || !section) return;
 
       const getScrollAmount = () =>
-        -(container.scrollWidth - window.innerWidth);
+        -Math.max(0, container.scrollWidth - window.innerWidth);
+
+      const cards = cardsRef.current.filter(Boolean);
+      const lines = linesRef.current.filter(Boolean);
+      const dots = dotsRef.current.filter(Boolean);
+      const descs = descRefs.current.filter(Boolean);
 
       // Initial states (keep first card visible so section never looks blank)
-      cardsRef.current.forEach((card, i) => {
-        gsap.set(card, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 40 });
+      cards.forEach((card, i) => {
+        gsap.set(card, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 32 });
       });
-      linesRef.current.forEach((line, i) => {
-        gsap.set(line, { scaleX: i === 0 ? 1 : 0, transformOrigin: "left center" });
+      lines.forEach((line, i) => {
+        gsap.set(line, {
+          scaleX: i === 0 ? 1 : 0,
+          transformOrigin: "left center",
+        });
       });
-      dotsRef.current.forEach((dot, i) => {
+      dots.forEach((dot, i) => {
         gsap.set(dot, {
           scale: i === 0 ? 1 : 0,
           opacity: i === 0 ? 1 : 0,
           transformOrigin: "center center",
         });
       });
-      descRefs.current.forEach((desc, i) => {
+      descs.forEach((desc, i) => {
         gsap.set(desc, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 10 });
       });
-      gsap.set(progressBarRef.current, {
-        scaleX: 0,
-        transformOrigin: "left center",
-      });
+      if (progressBarRef.current) {
+        gsap.set(progressBarRef.current, {
+          scaleX: 0,
+          transformOrigin: "left center",
+        });
+      }
 
-      // ==========================================
-      // TRIGGER 1: THE PIN (Holds the screen still)
-      // ==========================================
+      // TRIGGER 1: THE PIN (holds section + extra 100vh for Works slide-over)
       ScrollTrigger.create({
         trigger: section,
         start: "top top",
-        // We add window.innerHeight to give the Works section time to slide up
-        // AFTER the horizontal scroll is finished.
         end: () => `+=${container.scrollWidth + window.innerHeight}`,
         pin: true,
         pinSpacing: true,
         invalidateOnRefresh: true,
       });
 
-      // ==========================================
       // TRIGGER 2: THE ANIMATION (Horizontal Scroll)
-      // ==========================================
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          // The animation ends exactly when the horizontal container reaches the end
           end: () => `+=${container.scrollWidth}`,
           scrub: 1.2,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            gsap.set(progressBarRef.current, { scaleX: self.progress });
+            if (progressBarRef.current) {
+              gsap.set(progressBarRef.current, { scaleX: self.progress });
+            }
 
             // Per-card animations (index 0 stays visible from entry)
-            cardsRef.current.forEach((card, i) => {
+            cards.forEach((card, i) => {
               if (i === 0) return;
-              const total = cardsRef.current.length;
-              const start = (i / (total + 1)) * 0.7;
-              const fadeEnd = start + 0.18;
+              const total = cards.length;
+              const start = (i / (total + 1)) * 0.72;
+              const fadeEnd = start + 0.16;
               const lineEnd = fadeEnd + 0.1;
               const descEnd = lineEnd + 0.1;
               const p = self.progress;
@@ -115,46 +125,66 @@ const Experience = () => {
                 Math.max((p - start) / (fadeEnd - start), 0),
                 1,
               );
-              gsap.set(card, { opacity: cardP, y: 40 * (1 - cardP) });
+              gsap.set(card, { opacity: cardP, y: 32 * (1 - cardP) });
 
-              if (dotsRef.current[i]) {
-                gsap.set(dotsRef.current[i], { scale: cardP, opacity: cardP });
+              if (dots[i]) {
+                gsap.set(dots[i], { scale: cardP, opacity: cardP });
               }
 
               const lineP = Math.min(
                 Math.max((p - fadeEnd) / (lineEnd - fadeEnd), 0),
                 1,
               );
-              if (linesRef.current[i])
-                gsap.set(linesRef.current[i], { scaleX: lineP });
+              if (lines[i]) {
+                gsap.set(lines[i], { scaleX: lineP });
+              }
 
               const descP = Math.min(
                 Math.max((p - lineEnd) / (descEnd - lineEnd), 0),
                 1,
               );
-              if (descRefs.current[i])
-                gsap.set(descRefs.current[i], {
+              if (descs[i]) {
+                gsap.set(descs[i], {
                   opacity: descP,
                   y: 10 * (1 - descP),
                 });
+              }
             });
           },
         },
       });
 
       tl.to(container, { x: getScrollAmount, ease: "none" });
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    // Mobile & Tablet (< 1024px): Clean vertical timeline entrance (no pin)
+    mm.add("(max-width: 1023px)", () => {
+      const mobileCards = mobileCardsRef.current.filter(Boolean);
+      mobileCards.forEach((card) => {
+        gsap.from(card, {
+          opacity: 0,
+          y: 24,
+          duration: 0.55,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 90%",
+            once: true,
+          },
+        });
+      });
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
     <div
       ref={sectionRef}
-      className="w-full overflow-hidden h-screen bg-gray-950 relative"
+      className="w-full bg-gray-950 relative lg:h-screen lg:overflow-hidden"
     >
-      {/* Progress bar */}
-      <div className="absolute top-0 left-0 w-full h-[2px] bg-gray-800 z-20">
+      {/* Desktop Progress bar */}
+      <div className="hidden lg:block absolute top-0 left-0 w-full h-[2px] bg-gray-800 z-20">
         <div
           ref={progressBarRef}
           className="h-full bg-white"
@@ -163,67 +193,116 @@ const Experience = () => {
       </div>
 
       {/* Header */}
-      <div className="absolute left-20 lg:top-10 top-12 z-10 pointer-events-none ">
+      <div className="px-6 pt-20 pb-10 sm:px-10 md:px-14 lg:p-0 lg:absolute lg:left-16 xl:left-20 lg:top-10 z-10 lg:pointer-events-none">
         <h3 className="uppercase font-bold text-xs tracking-[0.25em] text-gray-500 mb-2">
           CAREER JOURNEY
         </h3>
-        <span className="text-6xl font-bold tracking-normal font-display text-white">
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-normal font-display text-white leading-none">
           EXPERIENCE
-        </span>
+        </h2>
       </div>
 
-      {/* Scrolling track */}
-      <div className="w-full h-full flex items-center">
+      {/* Mobile & Tablet (< 1024px): Vertical Career Timeline */}
+      <div className="lg:hidden px-6 pb-20 sm:px-10 md:px-14">
+        <div className="relative max-w-2xl mx-auto pl-8 sm:pl-10 space-y-10">
+          <div
+            className="absolute left-[7.5px] top-2 bottom-2 w-px bg-gradient-to-b from-gray-500 via-gray-700 to-gray-900"
+            aria-hidden="true"
+          />
+
+          {experienceData.map((item, index) => (
+            <article
+              key={item.title}
+              ref={(el) => (mobileCardsRef.current[index] = el)}
+              className="relative text-white"
+            >
+              {/* Timeline dot */}
+              <div
+                className="absolute -left-8 sm:-left-10 top-1.5 w-4 h-4 rounded-full border border-gray-400 bg-gray-950 flex items-center justify-center"
+                aria-hidden="true"
+              >
+                <div className="w-1.5 h-1.5 rounded-full bg-white" />
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="text-xs font-mono text-gray-500 tracking-widest">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="border border-gray-700 px-2.5 py-0.5 text-gray-300 rounded-sm text-xs font-mono">
+                    {item.duration}
+                  </span>
+                </div>
+                <h4 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-snug text-white">
+                  {item.title}
+                </h4>
+                <h5 className="uppercase text-gray-400 tracking-[0.2em] text-xs leading-relaxed">
+                  {item.company}
+                </h5>
+                <p className="text-gray-400 text-sm leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop (>= 1024px): Pinned Horizontal Scrolling Track */}
+      <div className="hidden lg:flex w-full h-full items-center pt-12">
         <div
           ref={containerRef}
           className="flex flex-nowrap w-max items-center"
-          style={{ paddingLeft: "420px", paddingRight: "120px", gap: "0" }}
+          style={{
+            paddingLeft: "clamp(180px, 19vw, 280px)",
+            paddingRight: "clamp(120px, 15vw, 240px)",
+            gap: "0",
+          }}
         >
           {experienceData.map((item, index) => {
             const isTop = index % 2 === 0;
+            const isLast = index === experienceData.length - 1;
+
+            const cardContent = (
+              <div
+                ref={(el) => (cardsRef.current[index] = el)}
+                className="text-white space-y-2.5"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-mono text-gray-500 tracking-widest">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="border border-gray-700 px-3 py-0.5 inline-block text-gray-300 rounded-sm text-xs font-mono">
+                    {item.duration}
+                  </p>
+                </div>
+                <h4 className="font-display text-2xl font-bold tracking-tight leading-snug">
+                  {item.title}
+                </h4>
+                <h5 className="uppercase text-gray-400 tracking-[0.25em] text-[11px]">
+                  {item.company}
+                </h5>
+                <p
+                  ref={(el) => (descRefs.current[index] = el)}
+                  className="text-gray-400 text-xs leading-relaxed max-w-[360px]"
+                >
+                  {item.description}
+                </p>
+              </div>
+            );
+
             return (
               <div
-                key={index}
-                className="flex flex-col items-center shrink-0"
-                style={{ width: "380px" }}
+                key={item.title}
+                className="flex flex-col items-center shrink-0 w-[420px] xl:w-[460px]"
               >
                 {/* TOP content */}
-                <div
-                  style={{ height: "220px" }}
-                  className="flex flex-col justify-end pb-6 w-full px-6"
-                >
-                  {isTop && (
-                    <div
-                      ref={(el) => (cardsRef.current[index] = el)}
-                      className="text-white space-y-3"
-                    >
-                      <span className="text-xs font-mono text-gray-600 tracking-widest">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <p className="border border-gray-700 px-3 py-0.5 inline-block text-gray-300 rounded-sm text-xs font-mono">
-                        {item.duration}
-                      </p>
-                      <h4 className="font-display text-2xl font-bold tracking-tight leading-tight">
-                        {item.title}
-                      </h4>
-                      <h5 className="uppercase text-gray-500 tracking-[.35em] text-xs">
-                        {item.company}
-                      </h5>
-                      <p
-                        ref={(el) => (descRefs.current[index] = el)}
-                        className="text-gray-400 text-xs leading-relaxed max-w-[280px]"
-                      >
-                        {item.description}
-                      </p>
-                    </div>
-                  )}
+                <div className="h-[240px] xl:h-[260px] flex flex-col justify-end pb-6 w-full px-8">
+                  {isTop && cardContent}
                 </div>
 
                 {/* Center timeline axis */}
-                <div
-                  className="flex items-center w-full relative"
-                  style={{ height: "32px" }}
-                >
+                <div className="flex items-center w-full relative h-8">
                   {/* Connector line (animated) */}
                   <div
                     ref={(el) => (linesRef.current[index] = el)}
@@ -237,47 +316,24 @@ const Experience = () => {
                     className="shrink-0 z-10"
                     style={{ transformOrigin: "center center" }}
                   >
-                    {/* Outer ring */}
                     <div className="w-4 h-4 rounded-full border border-gray-400 flex items-center justify-center">
-                      {/* Inner fill */}
                       <div className="w-1.5 h-1.5 rounded-full bg-white" />
                     </div>
                   </div>
 
                   {/* Static track to next card */}
-                  <div className="flex-1 h-px bg-gray-800" />
+                  <div
+                    className={`flex-1 h-px ${
+                      isLast
+                        ? "bg-gradient-to-r from-gray-800 to-transparent"
+                        : "bg-gray-800"
+                    }`}
+                  />
                 </div>
 
                 {/* BOTTOM content */}
-                <div
-                  style={{ height: "220px" }}
-                  className="flex flex-col justify-start pt-6 w-full px-6"
-                >
-                  {!isTop && (
-                    <div
-                      ref={(el) => (cardsRef.current[index] = el)}
-                      className="text-white space-y-3"
-                    >
-                      <span className="text-xs font-mono text-gray-600 tracking-widest">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <p className="border border-gray-700 px-3 py-0.5 inline-block text-gray-300 rounded-sm text-xs font-mono">
-                        {item.duration}
-                      </p>
-                      <h4 className="font-display text-2xl font-bold tracking-tight leading-tight">
-                        {item.title}
-                      </h4>
-                      <h5 className="uppercase text-gray-500 tracking-[.35em] text-xs">
-                        {item.company}
-                      </h5>
-                      <p
-                        ref={(el) => (descRefs.current[index] = el)}
-                        className="text-gray-400 text-xs leading-relaxed max-w-[280px]"
-                      >
-                        {item.description}
-                      </p>
-                    </div>
-                  )}
+                <div className="h-[240px] xl:h-[260px] flex flex-col justify-start pt-6 w-full px-8">
+                  {!isTop && cardContent}
                 </div>
               </div>
             );
@@ -285,8 +341,8 @@ const Experience = () => {
         </div>
       </div>
 
-      {/* Scroll hint */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 text-gray-600 text-xs tracking-widest uppercase">
+      {/* Desktop Scroll hint */}
+      <div className="hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 items-center gap-2 text-gray-500 text-xs tracking-widest uppercase">
         <span>Scroll</span>
         <svg width="24" height="10" viewBox="0 0 24 10" fill="none">
           <path
